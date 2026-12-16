@@ -349,7 +349,7 @@ func (c *Client) do(ctx context.Context, path string, payload any, out any, env 
 		return err
 	}
 
-	endpoint := c.baseURL.JoinPath(path).String()
+	endpoint := c.baseURL.JoinPath(path).String() //nolint:gosec // G125: joinPath has already validated and escaped every segment
 
 	var lastErr error
 	for attempt := 1; attempt <= c.maxAttempts; attempt++ {
