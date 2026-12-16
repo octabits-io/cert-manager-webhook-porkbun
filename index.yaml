@@ -5,6 +5,67 @@ entries:
       artifacthub.io/category: security
       artifacthub.io/changes: |
         - kind: security
+          description: Image rebuilt on Go 1.27.5, fixing six standard library vulnerabilities reported reachable by govulncheck (CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053)
+        - kind: security
+          description: golang.org/x/net moved to 0.64.0, clearing CVE-2026-97044 and CVE-2026-97047 (HIGH)
+        - kind: security
+          description: go-openapi/swag/yamlutils moved to 0.27.1, clearing CVE-2026-85280 (HIGH, YAML alias expansion; not reachable here)
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/images: |
+        - name: cert-manager-webhook-porkbun
+          image: ghcr.io/octabits-io/cert-manager-webhook-porkbun:2.0.12
+          platforms:
+            - linux/amd64
+            - linux/arm64
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/octabits-io/cert-manager-webhook-porkbun
+        - name: support
+          url: https://github.com/octabits-io/cert-manager-webhook-porkbun/issues
+        - name: changelog
+          url: https://github.com/octabits-io/cert-manager-webhook-porkbun/blob/main/CHANGELOG.md
+        - name: container image
+          url: https://github.com/octabits-io/cert-manager-webhook-porkbun/pkgs/container/cert-manager-webhook-porkbun
+      artifacthub.io/operator: "false"
+      artifacthub.io/prerelease: "false"
+    apiVersion: v2
+    appVersion: 2.0.12
+    created: "2026-12-16T09:37:28.569292851Z"
+    description: cert-manager ACME DNS-01 solver webhook for domains hosted at Porkbun,
+      for Let's Encrypt wildcard certificates
+    digest: 4d75bfe5eecb9ac8063fc33291454ea831f5cf8f9c5bdd0b13be2abde92676e4
+    home: https://github.com/octabits-io/cert-manager-webhook-porkbun
+    icon: https://porkbun.octabits.io/favicon.svg
+    keywords:
+    - cert-manager
+    - cert-manager-webhook
+    - acme
+    - dns01
+    - dns-01
+    - porkbun
+    - letsencrypt
+    - lets-encrypt
+    - wildcard-certificate
+    - tls
+    - certificates
+    - webhook
+    - solver
+    maintainers:
+    - email: contact@dk2.de
+      name: Daniel Hartmann
+      url: https://github.com/octabits-io
+    name: cert-manager-webhook-porkbun
+    sources:
+    - https://github.com/octabits-io/cert-manager-webhook-porkbun
+    type: application
+    urls:
+    - https://porkbun.octabits.io/cert-manager-webhook-porkbun-2.0.12.tgz
+    version: 2.0.12
+  - annotations:
+      artifacthub.io/category: security
+      artifacthub.io/changes: |
+        - kind: security
           description: Image rebuilt on Go 1.27.4, fixing an HTTP/1 server crash from a MaxBytesReader header race in net/http (GO-2026-6859), reachable through the webhook's serving endpoint
         - kind: security
           description: OpenTelemetry SDK and trace modules moved to 1.47.0, clearing CVE-2026-128085 (MEDIUM, attribute truncation bypass; not reachable here)
@@ -655,4 +716,4 @@ entries:
     urls:
     - https://porkbun.octabits.io/cert-manager-webhook-porkbun-2.0.0.tgz
     version: 2.0.0
-generated: "2026-11-22T18:06:47.986746956Z"
+generated: "2026-12-16T09:37:28.568446292Z"
