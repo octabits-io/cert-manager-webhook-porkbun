@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.0.12
+
+Security release. The rendered manifests differ from 2.0.11 only in the
+version labels and the image tag.
+
+### Security
+
+- The image is built on Go 1.27.5. The 2.0.11 binary was built on Go 1.27.4,
+  whose standard library has six vulnerabilities that govulncheck reports
+  reachable. Four are excessive CPU or memory use: in hostname processing
+  (CVE-2026-97044), media type parsing (CVE-2026-97048), multipart form parsing
+  (CVE-2026-97049) and JSON decoding (CVE-2026-97050). CVE-2026-97053 can send
+  HTTPS requests to an `https://` proxy in readable form, if the client first
+  sent a plain HTTP request to the same host. CVE-2026-97047 needs
+  `httputil.ReverseProxy`, which is not linked into the webhook. The `go`
+  directive is raised to 1.27.5 so a build on an older toolchain fails rather
+  than shipping them.
+- `golang.org/x/net` moves from 0.62.0 to 0.64.0, which carries the same fixes
+  for CVE-2026-97044 and CVE-2026-97047.
+- `github.com/go-openapi/swag/yamlutils` moves from 0.26.0 to 0.27.1, clearing
+  CVE-2026-85280 (HIGH, denial of service through YAML alias expansion). It
+  comes in through cert-manager and `k8s.io/apiserver`; none of its code is
+  linked into the webhook.
+
 ## 2.0.11
 
 Security release. The rendered manifests differ from 2.0.10 only in the

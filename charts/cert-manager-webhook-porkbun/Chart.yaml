@@ -4,10 +4,10 @@ description: cert-manager ACME DNS-01 solver webhook for domains hosted at Porkb
 type: application
 
 # Chart version. Bumped independently of appVersion.
-version: 2.0.11
+version: 2.0.12
 
 # Version of the webhook image this chart deploys by default.
-appVersion: "2.0.11"
+appVersion: "2.0.12"
 
 home: https://github.com/octabits-io/cert-manager-webhook-porkbun
 sources:
@@ -48,7 +48,7 @@ annotations:
   artifacthub.io/operator: "false"
   artifacthub.io/images: |
     - name: cert-manager-webhook-porkbun
-      image: ghcr.io/octabits-io/cert-manager-webhook-porkbun:2.0.11
+      image: ghcr.io/octabits-io/cert-manager-webhook-porkbun:2.0.12
       platforms:
         - linux/amd64
         - linux/arm64
@@ -67,6 +67,8 @@ annotations:
   # keep unreleased work out of it until the bump lands.
   artifacthub.io/changes: |
     - kind: security
-      description: Image rebuilt on Go 1.27.4, fixing an HTTP/1 server crash from a MaxBytesReader header race in net/http (GO-2026-6859), reachable through the webhook's serving endpoint
+      description: Image rebuilt on Go 1.27.5, fixing six standard library vulnerabilities reported reachable by govulncheck (CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053)
     - kind: security
-      description: OpenTelemetry SDK and trace modules moved to 1.47.0, clearing CVE-2026-128085 (MEDIUM, attribute truncation bypass; not reachable here)
+      description: golang.org/x/net moved to 0.64.0, clearing CVE-2026-97044 and CVE-2026-97047 (HIGH)
+    - kind: security
+      description: go-openapi/swag/yamlutils moved to 0.27.1, clearing CVE-2026-85280 (HIGH, YAML alias expansion; not reachable here)
