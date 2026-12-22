@@ -208,6 +208,9 @@ override it, and `logLevel: 2` to see what it decided.
   dependency that goes bad after release is caught rather than sitting until
   someone notices.
 
+To report a vulnerability, see
+[SECURITY.md](https://github.com/octabits-io/cert-manager-webhook-porkbun/blob/main/SECURITY.md).
+
 ### Operational
 
 - Adds the `flowcontrol` RBAC every aggregated apiserver needs, removing a
@@ -262,6 +265,7 @@ make lint             # golangci-lint
 make build            # container image
 make scan             # Trivy scan of the built image
 make test-conformance TEST_ZONE_NAME=example.com.   # needs real credentials
+make pre-release TEST_ZONE_NAME=example.com.        # all of the above except lint; run before tagging
 ```
 
 ## Related work

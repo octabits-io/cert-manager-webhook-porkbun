@@ -191,6 +191,8 @@ override it, and `logLevel: 2` to see what it decided.
   published.
 - The webhook mints its own serving chain via a self-signed cert-manager
   Issuer; nothing needs to be supplied.
+- Report vulnerabilities privately, as described in the
+  [security policy](https://github.com/octabits-io/cert-manager-webhook-porkbun/blob/main/SECURITY.md).
 
 ## Upgrading
 
