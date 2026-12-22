@@ -26,6 +26,28 @@ test-conformance: ## cert-manager DNS01 conformance suite (needs real credential
 	fi
 	TEST_ZONE_NAME=$(TEST_ZONE_NAME) go test -count=1 -tags=conformance -timeout=30m .
 
+# The release workflow cannot run the conformance suite: it needs live DNS
+# credentials, which CI deliberately does not hold. This is the only place a
+# release gets tested against the real Porkbun API, so run it before tagging.
+.PHONY: pre-release
+pre-release: ## Run before tagging: metadata, CI checks, conformance suite, image scan
+	@set -euo pipefail; \
+	fail() { echo "pre-release: $$1" >&2; exit 1; }; \
+	v=$$(sed -n 's/^version: *//p' $(CHART_DIR)/Chart.yaml | tr -d '"'); \
+	app=$$(sed -n 's/^appVersion: *//p' $(CHART_DIR)/Chart.yaml | tr -d '"'); \
+	[ -z "$$(git status --porcelain --untracked-files=no)" ] || fail "uncommitted changes; commit what you are going to tag"; \
+	[ "$$v" = "$$app" ] || fail "Chart.yaml version $$v and appVersion $$app differ"; \
+	grep -qxF "## $$v" CHANGELOG.md || fail "CHANGELOG.md has no '## $$v' section"; \
+	tags=$$(git ls-remote --tags origin "refs/tags/v$$v") || fail "cannot read tags from origin"; \
+	[ -z "$$tags" ] || fail "v$$v is already released; bump the version"; \
+	[ -n "$(TEST_ZONE_NAME)" ] || fail "TEST_ZONE_NAME is not set; see testdata/README.md"; \
+	[ -n "$${KUBEBUILDER_ASSETS:-}" ] || fail "KUBEBUILDER_ASSETS is not set; see testdata/README.md"; \
+	[ -f testdata/porkbun/porkbun-api-credentials.yaml ] || fail "no Porkbun credentials; see testdata/README.md"
+	$(MAKE) check
+	$(MAKE) test-conformance
+	$(MAKE) scan
+	@echo "pre-release: all checks passed for $$(git rev-parse --short HEAD); tag this commit"
+
 .PHONY: vet
 vet: ## go vet
 	go vet ./...

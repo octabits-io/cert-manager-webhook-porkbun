@@ -33,5 +33,8 @@ throwaway domain, not one serving production traffic.
    make test-conformance TEST_ZONE_NAME=example.com.
    ```
 
+   Before a release, run `make pre-release` with the same argument instead. It
+   runs this suite along with the CI checks and the image scan.
+
 The suite takes several minutes: it waits for records to become visible on
 Porkbun's authoritative nameservers.
